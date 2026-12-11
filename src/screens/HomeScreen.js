@@ -22,6 +22,7 @@ export default function HomeScreen({ navigation }) {
   const [night, setNight]           = useState(isNightTime());
   const [showConsent, setShowConsent] = useState(false);
   const [consentChecked, setConsentChecked] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   // Vérifie le consentement au premier lancement
   useEffect(() => {
@@ -179,6 +180,20 @@ export default function HomeScreen({ navigation }) {
           </Animated.View>
         </View>
 
+        {/* Flux guidé — travailler quelque chose de précis */}
+        <TouchableOpacity
+          style={styles.guidedBtn}
+          onPress={() => navigation.navigate('Emotion')}
+          activeOpacity={0.75}
+        >
+          <Text style={styles.guidedBtnIcon}>🎯</Text>
+          <View style={styles.guidedBtnTextBlock}>
+            <Text style={styles.guidedBtnTitle}>Travailler quelque chose de précis</Text>
+            <Text style={styles.guidedBtnSub}>Identifier ta perturbation avant la séance</Text>
+          </View>
+          <Text style={styles.guidedBtnArrow}>›</Text>
+        </TouchableOpacity>
+
         {/* Séparateur */}
         <View style={styles.dividerRow}>
           <View style={styles.dividerLine} />
@@ -216,23 +231,8 @@ export default function HomeScreen({ navigation }) {
           <View style={styles.dividerLine} />
         </View>
 
-        {/* Menu liste */}
+        {/* Menu liste — fonctions principales */}
         <View style={styles.menuList}>
-          <TouchableOpacity
-            style={styles.menuBtn}
-            onPress={() => navigation.navigate('Practitioners')}
-            activeOpacity={0.75}
-          >
-            <View style={[styles.menuIcon, { backgroundColor: 'rgba(1,219,238,0.15)' }]}>
-              <Text style={styles.menuIconEmoji}>🎯</Text>
-            </View>
-            <View style={styles.menuTextBlock}>
-              <Text style={styles.menuTitle}>Travailler une émotion</Text>
-              <Text style={styles.menuSub}>Praticiens certifiés RESET</Text>
-            </View>
-            <Text style={styles.menuChevron}>›</Text>
-          </TouchableOpacity>
-
           <TouchableOpacity
             style={styles.menuBtn}
             onPress={() => navigation.navigate('Journal')}
@@ -244,36 +244,6 @@ export default function HomeScreen({ navigation }) {
             <View style={styles.menuTextBlock}>
               <Text style={styles.menuTitle}>Mon journal</Text>
               <Text style={styles.menuSub}>Séances et perturbations</Text>
-            </View>
-            <Text style={styles.menuChevron}>›</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.menuBtn}
-            onPress={() => navigation.navigate('PractitionerMode')}
-            activeOpacity={0.75}
-          >
-            <View style={[styles.menuIcon, { backgroundColor: 'rgba(218,142,69,0.15)' }]}>
-              <Text style={styles.menuIconEmoji}>📋</Text>
-            </View>
-            <View style={styles.menuTextBlock}>
-              <Text style={styles.menuTitle}>Mode praticien</Text>
-              <Text style={styles.menuSub}>Suivi de séances clients</Text>
-            </View>
-            <Text style={styles.menuChevron}>›</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.menuBtn}
-            onPress={() => navigation.navigate('Comprendre')}
-            activeOpacity={0.75}
-          >
-            <View style={[styles.menuIcon, { backgroundColor: 'rgba(1,219,238,0.1)' }]}>
-              <Text style={styles.menuIconEmoji}>📖</Text>
-            </View>
-            <View style={styles.menuTextBlock}>
-              <Text style={styles.menuTitle}>Comprendre RESET</Text>
-              <Text style={styles.menuSub}>Méthode · Applications · IE</Text>
             </View>
             <Text style={styles.menuChevron}>›</Text>
           </TouchableOpacity>
@@ -307,7 +277,67 @@ export default function HomeScreen({ navigation }) {
             </View>
             <Text style={styles.menuChevron}>›</Text>
           </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.menuBtn}
+            onPress={() => navigation.navigate('Comprendre')}
+            activeOpacity={0.75}
+          >
+            <View style={[styles.menuIcon, { backgroundColor: 'rgba(1,219,238,0.1)' }]}>
+              <Text style={styles.menuIconEmoji}>📖</Text>
+            </View>
+            <View style={styles.menuTextBlock}>
+              <Text style={styles.menuTitle}>Comprendre RESET</Text>
+              <Text style={styles.menuSub}>Méthode · Applications · IE</Text>
+            </View>
+            <Text style={styles.menuChevron}>›</Text>
+          </TouchableOpacity>
         </View>
+
+        {/* Outils avancés — collapsible */}
+        <TouchableOpacity
+          style={styles.advancedToggle}
+          onPress={() => setShowAdvanced(v => !v)}
+          activeOpacity={0.7}
+        >
+          <Text style={styles.advancedToggleText}>
+            {showAdvanced ? '▾' : '▸'} Outils avancés
+          </Text>
+        </TouchableOpacity>
+
+        {showAdvanced && (
+          <View style={[styles.menuList, { marginTop: 0 }]}>
+            <TouchableOpacity
+              style={styles.menuBtn}
+              onPress={() => navigation.navigate('Practitioners')}
+              activeOpacity={0.75}
+            >
+              <View style={[styles.menuIcon, { backgroundColor: 'rgba(1,219,238,0.15)' }]}>
+                <Text style={styles.menuIconEmoji}>🎯</Text>
+              </View>
+              <View style={styles.menuTextBlock}>
+                <Text style={styles.menuTitle}>Praticiens certifiés</Text>
+                <Text style={styles.menuSub}>Trouver un accompagnant</Text>
+              </View>
+              <Text style={styles.menuChevron}>›</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.menuBtn}
+              onPress={() => navigation.navigate('PractitionerMode')}
+              activeOpacity={0.75}
+            >
+              <View style={[styles.menuIcon, { backgroundColor: 'rgba(218,142,69,0.15)' }]}>
+                <Text style={styles.menuIconEmoji}>📋</Text>
+              </View>
+              <View style={styles.menuTextBlock}>
+                <Text style={styles.menuTitle}>Mode praticien</Text>
+                <Text style={styles.menuSub}>Suivi de séances clients</Text>
+              </View>
+              <Text style={styles.menuChevron}>›</Text>
+            </TouchableOpacity>
+          </View>
+        )}
 
         {/* Bannière formation */}
         <TouchableOpacity
@@ -385,6 +415,17 @@ const styles = StyleSheet.create({
   menuTitle:    { color: Colors.white, fontSize: 13, fontFamily: Fonts.bodyRegular, fontWeight: '600' },
   menuSub:      { color: Colors.gray, fontSize: 11, fontFamily: Fonts.bodyLight, marginTop: 2 },
   menuChevron:  { color: Colors.gray, fontSize: 20 },
+  // Flux guidé
+  guidedBtn:          { flexDirection: 'row', alignItems: 'center', gap: 14, marginHorizontal: 24, marginBottom: 20, padding: 14, backgroundColor: 'rgba(0,47,167,0.12)', borderRadius: 14, borderWidth: 1, borderColor: 'rgba(0,47,167,0.3)' },
+  guidedBtnIcon:      { fontSize: 20 },
+  guidedBtnTextBlock: { flex: 1 },
+  guidedBtnTitle:     { color: Colors.white, fontSize: 13, fontFamily: Fonts.bodyRegular, fontWeight: '600' },
+  guidedBtnSub:       { color: Colors.gray, fontSize: 11, fontFamily: Fonts.bodyLight, marginTop: 2 },
+  guidedBtnArrow:     { color: Colors.gray, fontSize: 20 },
+  // Outils avancés
+  advancedToggle:     { marginHorizontal: 24, marginBottom: 8, paddingVertical: 8 },
+  advancedToggleText: { color: 'rgba(253,250,244,0.3)', fontSize: 11, fontFamily: Fonts.bodyLight, letterSpacing: 0.5 },
+
   bottomBanner: { marginHorizontal: 24, padding: 12, backgroundColor: 'rgba(1,219,238,0.07)', borderRadius: 12, borderWidth: 1, borderColor: 'rgba(1,219,238,0.2)' },
   bottomBannerText:{ fontSize: 11, color: Colors.gray, textAlign: 'center' },
   bottomBannerLink:{ color: Colors.turquoise },

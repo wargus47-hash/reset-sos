@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet,
   SafeAreaView, StatusBar, ScrollView, Linking,
-  TextInput, Animated, KeyboardAvoidingView, Platform,
+  TextInput, Animated, KeyboardAvoidingView, Platform, Share,
 } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { Colors } from '../theme/colors';
@@ -89,6 +89,18 @@ export default function ResultScreen({ navigation, route }) {
   const drop     = beforeValue - afterValue;
   const dropPct  = beforeValue > 0 ? Math.round((drop / beforeValue) * 100) : 0;
   const duration = formatDuration(durationSec);
+
+  const handleShare = async () => {
+    const lines = [];
+    if (label.trim()) lines.push(`📌 Perturbation : ${label.trim()}`);
+    lines.push(`📉 Intensité : ${beforeValue}/10 → ${afterValue}/10`);
+    if (drop > 0) lines.push(`✓ Réduction : -${dropPct}%`);
+    if (duration) lines.push(`⏱ Durée : ${duration}`);
+    lines.push(`\n📱 RESET SOS — atypikali.com`);
+    try {
+      await Share.share({ message: lines.join('\n'), title: 'Ma séance RESET' });
+    } catch (_) {}
+  };
 
   const handleSave = async () => {
     if (saved) return;
@@ -285,6 +297,16 @@ export default function ResultScreen({ navigation, route }) {
             </TouchableOpacity>
           </View>
 
+          {/* ── Partager avec praticien ── */}
+          <TouchableOpacity
+            style={styles.shareBtn}
+            onPress={handleShare}
+            activeOpacity={0.75}
+          >
+            <Text style={styles.shareBtnIcon}>📤</Text>
+            <Text style={styles.shareBtnText}>Partager avec mon praticien</Text>
+          </TouchableOpacity>
+
           {/* ── Footer ── */}
           <TouchableOpacity
             style={styles.primaryBtn}
@@ -447,6 +469,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   allFormationsBtnText: { color: Colors.turquoise, fontSize: 13, fontWeight: '600' },
+
+  // ── Partager ──
+  shareBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    padding: 14,
+    backgroundColor: 'rgba(0,47,167,0.15)',
+    borderWidth: 1,
+    borderColor: 'rgba(0,47,167,0.35)',
+    borderRadius: 14,
+    justifyContent: 'center',
+  },
+  shareBtnIcon: { fontSize: 16 },
+  shareBtnText: { color: Colors.klein, fontSize: 14, fontWeight: '600' },
 
   // ── Footer ──
   primaryBtn: {
