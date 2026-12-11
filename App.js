@@ -12,6 +12,7 @@ import {
   Lato_400Regular,
 } from '@expo-google-fonts/lato';
 
+import { AuthProvider }        from './src/context/AuthContext';
 import HomeScreen              from './src/screens/HomeScreen';
 import BriefingScreen          from './src/screens/BriefingScreen';
 import ListenScreen            from './src/screens/ListenScreen';
@@ -30,6 +31,7 @@ import SurvivalQuizScreen      from './src/screens/SurvivalQuizScreen';
 import CertificationScreen     from './src/screens/CertificationScreen';
 import EmotionScreen           from './src/screens/EmotionScreen';
 import CloseEyesScreen         from './src/screens/CloseEyesScreen';
+import AccountScreen           from './src/screens/AccountScreen';
 
 // Notifications uniquement sur mobile
 let Notifications = null;
@@ -81,6 +83,7 @@ export default function App() {
 
   return (
     <GestureHandlerRootView style={webRootStyle}>
+    <AuthProvider>
     <NavigationContainer>
       <Stack.Navigator
         initialRouteName="Home"
@@ -108,8 +111,10 @@ export default function App() {
         <Stack.Screen name="Certification"     component={CertificationScreen} />
         <Stack.Screen name="Emotion"           component={EmotionScreen} />
         <Stack.Screen name="CloseEyes"         component={CloseEyesScreen} />
+        <Stack.Screen name="Account"           component={AccountScreen} />
       </Stack.Navigator>
     </NavigationContainer>
+    </AuthProvider>
     </GestureHandlerRootView>
   );
 }

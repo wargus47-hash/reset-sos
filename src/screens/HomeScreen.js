@@ -8,6 +8,7 @@ import { Colors } from '../theme/colors';
 import { Fonts } from '../theme/typography';
 import { hasGivenConsent, saveConsent } from '../storage/consent';
 import { BUILD_VERSION } from '../version';
+import { useAuth } from '../context/AuthContext';
 
 const FORMATIONS_URL = 'https://formations.atypikali.com/formations/';
 
@@ -49,6 +50,7 @@ export default function HomeScreen({ navigation }) {
     return () => clearInterval(t);
   }, []);
 
+  const { user } = useAuth();
   const goSOS      = () => navigation.navigate('Briefing', { mode: 'sos' });
   const goNight    = () => navigation.navigate('Briefing', { mode: 'night' });
   const goDiscreet = () => navigation.navigate('Briefing', { mode: 'discreet' });
@@ -339,6 +341,24 @@ export default function HomeScreen({ navigation }) {
           </View>
         )}
 
+        {/* Bouton compte */}
+        <TouchableOpacity
+          style={styles.accountBtn}
+          onPress={() => navigation.navigate('Account')}
+          activeOpacity={0.75}
+        >
+          <Text style={styles.accountBtnIcon}>{user ? '☁️' : '👤'}</Text>
+          <View style={styles.accountBtnTextBlock}>
+            <Text style={styles.accountBtnTitle}>
+              {user ? `Connecté · ${user.email}` : 'Sauvegarder sur tous mes appareils'}
+            </Text>
+            <Text style={styles.accountBtnSub}>
+              {user ? 'Journal synchronisé dans le cloud' : 'Compte optionnel · Synchronisation journal'}
+            </Text>
+          </View>
+          <Text style={styles.accountBtnArrow}>›</Text>
+        </TouchableOpacity>
+
         {/* Bannière formation */}
         <TouchableOpacity
           style={styles.bottomBanner}
@@ -422,6 +442,13 @@ const styles = StyleSheet.create({
   guidedBtnTitle:     { color: Colors.white, fontSize: 13, fontFamily: Fonts.bodyRegular, fontWeight: '600' },
   guidedBtnSub:       { color: Colors.gray, fontSize: 11, fontFamily: Fonts.bodyLight, marginTop: 2 },
   guidedBtnArrow:     { color: Colors.gray, fontSize: 20 },
+  // Bouton compte
+  accountBtn:          { flexDirection: 'row', alignItems: 'center', gap: 14, marginHorizontal: 24, marginBottom: 16, padding: 14, backgroundColor: 'rgba(1,219,238,0.06)', borderRadius: 14, borderWidth: 1, borderColor: 'rgba(1,219,238,0.18)' },
+  accountBtnIcon:      { fontSize: 20 },
+  accountBtnTextBlock: { flex: 1 },
+  accountBtnTitle:     { color: Colors.cielPale, fontSize: 12, fontFamily: Fonts.bodyRegular, fontWeight: '600' },
+  accountBtnSub:       { color: Colors.gray, fontSize: 10, fontFamily: Fonts.bodyLight, marginTop: 2 },
+  accountBtnArrow:     { color: Colors.gray, fontSize: 20 },
   // Outils avancés
   advancedToggle:     { marginHorizontal: 24, marginBottom: 8, paddingVertical: 8 },
   advancedToggleText: { color: 'rgba(253,250,244,0.3)', fontSize: 11, fontFamily: Fonts.bodyLight, letterSpacing: 0.5 },
