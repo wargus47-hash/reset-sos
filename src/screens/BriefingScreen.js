@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { Colors } from '../theme/colors';
+import { Fonts } from '../theme/typography';
 
 // Les 4 cartes d'information — courtes, rassurantes
 const CARDS = [
@@ -236,7 +237,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 26,
-    fontWeight: '700',
+    fontFamily: Fonts.titleBold,
     color: Colors.white,
     letterSpacing: 0.3,
   },

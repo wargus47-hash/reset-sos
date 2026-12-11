@@ -1,8 +1,16 @@
 import React, { useEffect } from 'react';
-import { Platform, LogBox } from 'react-native';
+import { Platform, LogBox, Dimensions, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useFonts } from 'expo-font';
+import {
+  BodoniModa_700Bold,
+} from '@expo-google-fonts/bodoni-moda';
+import {
+  Lato_300Light,
+  Lato_400Regular,
+} from '@expo-google-fonts/lato';
 
 import HomeScreen              from './src/screens/HomeScreen';
 import BriefingScreen          from './src/screens/BriefingScreen';
@@ -20,6 +28,8 @@ import PrepRDVScreen           from './src/screens/PrepRDVScreen';
 import BilanEmotionnelScreen   from './src/screens/BilanEmotionnelScreen';
 import SurvivalQuizScreen      from './src/screens/SurvivalQuizScreen';
 import CertificationScreen     from './src/screens/CertificationScreen';
+import EmotionScreen           from './src/screens/EmotionScreen';
+import CloseEyesScreen         from './src/screens/CloseEyesScreen';
 
 // Notifications uniquement sur mobile
 let Notifications = null;
@@ -41,6 +51,11 @@ if (Platform.OS !== 'web') {
 const Stack = createStackNavigator();
 
 export default function App() {
+  const [fontsLoaded] = useFonts({
+    BodoniModa_700Bold,
+    Lato_300Light,
+    Lato_400Regular,
+  });
 
   useEffect(() => {
     if (Platform.OS === 'android' && Notifications) {
@@ -53,9 +68,20 @@ export default function App() {
     }
   }, []);
 
+  // Pendant le chargement des polices, fond sombre simple
+  if (!fontsLoaded) {
+    return <View style={{ flex: 1, backgroundColor: '#001A4D' }} />;
+  }
+
+  // Sur web : borner explicitement la hauteur au niveau racine pour que
+  // les ScrollView enfants fonctionnent correctement
+  const webRootStyle = Platform.OS === 'web'
+    ? { flex: 1, height: Dimensions.get('window').height, overflow: 'hidden' }
+    : { flex: 1 };
+
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-    <NavigationContainer style={{ flex: 1 }}>
+    <GestureHandlerRootView style={webRootStyle}>
+    <NavigationContainer>
       <Stack.Navigator
         initialRouteName="Home"
         screenOptions={{
@@ -80,6 +106,8 @@ export default function App() {
         <Stack.Screen name="BilanEmotionnel"   component={BilanEmotionnelScreen} />
         <Stack.Screen name="SurvivalQuiz"      component={SurvivalQuizScreen} />
         <Stack.Screen name="Certification"     component={CertificationScreen} />
+        <Stack.Screen name="Emotion"           component={EmotionScreen} />
+        <Stack.Screen name="CloseEyes"         component={CloseEyesScreen} />
       </Stack.Navigator>
     </NavigationContainer>
     </GestureHandlerRootView>

@@ -6,6 +6,7 @@ import {
 } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { Colors } from '../theme/colors';
+import { Fonts } from '../theme/typography';
 import { saveSession, addToLibrary } from '../storage/journal';
 
 const FORMATIONS_URL = 'https://formations.atypikali.com/formations/';
@@ -329,7 +330,7 @@ const styles = StyleSheet.create({
 
   // ── Header ──
   header: { gap: 12 },
-  title:  { fontSize: 26, fontWeight: '700', color: Colors.white, lineHeight: 34 },
+  title:  { fontSize: 26, fontFamily: Fonts.titleBold, color: Colors.white, lineHeight: 34 },
   titleAccent: { color: Colors.turquoise },
   metaRow: { flexDirection: 'row', gap: 8 },
   metaBadge: {

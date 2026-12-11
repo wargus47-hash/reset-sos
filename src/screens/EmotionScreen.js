@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet,
-  SafeAreaView, StatusBar, ScrollView, TextInput,
+  SafeAreaView, StatusBar, ScrollView, TextInput, Platform,
 } from 'react-native';
 import { Colors } from '../theme/colors';
+import { Fonts } from '../theme/typography';
 
 const EMOTIONS = [
   { emoji: '😨', label: 'Une peur',        sub: 'Anxiété, appréhension, phobie' },
@@ -17,6 +18,10 @@ export default function EmotionScreen({ navigation }) {
   const [freeText, setFreeText] = useState('');
 
   const canContinue = selected !== null || freeText.trim().length > 0;
+
+  const preLabel = selected !== null
+    ? EMOTIONS[selected].label
+    : freeText.trim() || null;
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -34,7 +39,11 @@ export default function EmotionScreen({ navigation }) {
         <Text style={styles.backText}>← Retour</Text>
       </TouchableOpacity>
 
-      <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.body}
+        showsVerticalScrollIndicator={false}
+        style={{ flex: 1 }}
+      >
         <Text style={styles.title}>
           Qu'est-ce qui te{'\n'}
           <Text style={styles.titleAccent}>perturbe</Text> ?
@@ -50,10 +59,11 @@ export default function EmotionScreen({ navigation }) {
               activeOpacity={0.75}
             >
               <Text style={styles.cardEmoji}>{e.emoji}</Text>
-              <View>
+              <View style={{ flex: 1 }}>
                 <Text style={styles.cardLabel}>{e.label}</Text>
                 <Text style={styles.cardSub}>{e.sub}</Text>
               </View>
+              {selected === i && <Text style={styles.cardCheck}>✓</Text>}
             </TouchableOpacity>
           ))}
         </View>
@@ -61,16 +71,16 @@ export default function EmotionScreen({ navigation }) {
         <TextInput
           style={styles.textInput}
           placeholder="Ou décris la situation en quelques mots…"
-          placeholderTextColor="rgba(170,170,204,0.5)"
+          placeholderTextColor={Colors.gray}
           value={freeText}
-          onChangeText={setFreeText}
+          onChangeText={v => { setFreeText(v); setSelected(null); }}
           multiline
           numberOfLines={2}
         />
 
         <TouchableOpacity
           style={[styles.primaryBtn, !canContinue && styles.primaryBtnDisabled]}
-          onPress={() => canContinue && navigation.navigate('Briefing')}
+          onPress={() => canContinue && navigation.navigate('Briefing', { mode: 'sos', preLabel })}
           activeOpacity={0.85}
         >
           <Text style={styles.primaryBtnText}>COMMENCER LE PROTOCOLE →</Text>
@@ -90,25 +100,25 @@ const styles = StyleSheet.create({
   },
   step: {
     flex: 1, height: 3, borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.1)',
+    backgroundColor: 'rgba(253,250,244,0.1)',
   },
-  stepActive: { backgroundColor: Colors.pink },
+  stepActive: { backgroundColor: Colors.bronze },
   backBtn: { padding: 16, paddingBottom: 0 },
-  backText: { color: Colors.gray, fontSize: 13 },
+  backText: { color: Colors.gray, fontSize: 13, fontFamily: Fonts.bodyLight },
   body: {
     padding: 24,
     gap: 14,
     paddingBottom: 40,
   },
   title: {
-    fontSize: 26,
-    fontWeight: '700',
+    fontSize: 28,
+    fontFamily: Fonts.titleBold,
     color: Colors.white,
-    lineHeight: 34,
-    letterSpacing: 0.5,
+    lineHeight: 36,
+    letterSpacing: 0.3,
   },
   titleAccent: { color: Colors.turquoise },
-  subtitle: { fontSize: 12, color: Colors.gray, lineHeight: 18, marginTop: -6 },
+  subtitle: { fontSize: 13, color: Colors.gray, fontFamily: Fonts.bodyLight, lineHeight: 19, marginTop: -6 },
   choices: { gap: 10 },
   card: {
     flexDirection: 'row',
@@ -117,25 +127,26 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 14,
     borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.1)',
-    backgroundColor: 'rgba(255,255,255,0.04)',
+    borderColor: 'rgba(253,250,244,0.1)',
+    backgroundColor: 'rgba(253,250,244,0.04)',
   },
   cardSelected: {
     borderColor: Colors.turquoise,
-    backgroundColor: 'rgba(14,224,229,0.08)',
+    backgroundColor: 'rgba(1,219,238,0.08)',
   },
   cardEmoji: { fontSize: 22 },
-  cardLabel: { color: Colors.white, fontSize: 14, fontWeight: '600' },
-  cardSub: { color: Colors.gray, fontSize: 10.5, marginTop: 2 },
+  cardLabel: { color: Colors.white, fontSize: 14, fontFamily: Fonts.bodyRegular, fontWeight: '600' },
+  cardSub: { color: Colors.gray, fontSize: 11, fontFamily: Fonts.bodyLight, marginTop: 2 },
+  cardCheck: { color: Colors.turquoise, fontSize: 16, fontWeight: '700' },
   textInput: {
     padding: 14,
-    backgroundColor: 'rgba(255,255,255,0.04)',
+    backgroundColor: 'rgba(253,250,244,0.04)',
     borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: 'rgba(253,250,244,0.1)',
     borderRadius: 14,
     color: Colors.white,
     fontSize: 13,
-    fontFamily: 'System',
+    fontFamily: Fonts.bodyLight,
   },
   primaryBtn: {
     padding: 16,
@@ -143,11 +154,11 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     alignItems: 'center',
   },
-  primaryBtnDisabled: { opacity: 0.35 },
+  primaryBtnDisabled: { opacity: 0.3 },
   primaryBtnText: {
     color: Colors.darkBlue,
-    fontSize: 15,
-    fontWeight: '700',
-    letterSpacing: 1,
+    fontSize: 14,
+    fontFamily: Fonts.titleBold,
+    letterSpacing: 1.2,
   },
 });

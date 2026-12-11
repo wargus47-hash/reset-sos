@@ -9,6 +9,8 @@
     "web": "expo start --web"
   },
   "dependencies": {
+    "@expo-google-fonts/bodoni-moda": "^0.4.2",
+    "@expo-google-fonts/lato": "^0.4.1",
     "@expo-google-fonts/open-sans": "^0.4.2",
     "@expo/metro-runtime": "~6.1.2",
     "@expo/ngrok": "^4.0.1",

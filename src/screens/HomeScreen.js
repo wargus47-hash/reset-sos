@@ -2,9 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet,
   Animated, SafeAreaView, StatusBar, Linking, Image, ScrollView,
-  Modal, Platform, useWindowDimensions,
+  Modal, Platform,
 } from 'react-native';
 import { Colors } from '../theme/colors';
+import { Fonts } from '../theme/typography';
 import { hasGivenConsent, saveConsent } from '../storage/consent';
 import { BUILD_VERSION } from '../version';
 
@@ -18,7 +19,6 @@ function isNightTime() {
 
 export default function HomeScreen({ navigation }) {
   const pulse     = useRef(new Animated.Value(1)).current;
-  const { height: windowHeight } = useWindowDimensions();
   const [night, setNight]           = useState(isNightTime());
   const [showConsent, setShowConsent] = useState(false);
   const [consentChecked, setConsentChecked] = useState(false);
@@ -53,7 +53,7 @@ export default function HomeScreen({ navigation }) {
   const goDiscreet = () => navigation.navigate('Briefing', { mode: 'discreet' });
 
   return (
-    <SafeAreaView style={[styles.safe, night && styles.safeNight, Platform.OS === 'web' && { height: windowHeight }]}>
+    <SafeAreaView style={[styles.safe, night && styles.safeNight]}>
       <StatusBar barStyle="light-content" backgroundColor={night ? '#000820' : Colors.darkBlue} />
 
       {/* ── Modal de consentement premier lancement ── */}
@@ -368,22 +368,22 @@ const styles = StyleSheet.create({
   sosBtn:       { width: 180, height: 180, borderRadius: 90, backgroundColor: Colors.pink, alignItems: 'center', justifyContent: 'center' },
   sosBtnNight:  { backgroundColor: '#001030', borderWidth: 1, borderColor: 'rgba(100,100,200,0.4)' },
   sosBtnIcon:   { fontSize: 28, marginBottom: 4 },
-  sosBtnLabel:  { color: Colors.white, fontSize: 14, fontWeight: '700', letterSpacing: 1.5, textAlign: 'center', lineHeight: 21 },
+  sosBtnLabel:  { color: Colors.white, fontSize: 14, fontFamily: Fonts.titleBold, letterSpacing: 1.5, textAlign: 'center', lineHeight: 21 },
   dividerRow:   { flexDirection: 'row', alignItems: 'center', marginHorizontal: 24, gap: 10, marginBottom: 14 },
   dividerLine:  { flex: 1, height: 1, backgroundColor: 'rgba(253,250,244,0.08)' },
   dividerText:  { fontSize: 10, color: Colors.gray, letterSpacing: 1 },
   modeGrid:     { flexDirection: 'row', gap: 10, paddingHorizontal: 24, marginBottom: 20 },
   modeCard:     { flex: 1, padding: 14, backgroundColor: 'rgba(253,250,244,0.04)', borderRadius: 14, borderWidth: 1, alignItems: 'center', gap: 4 },
   modeIcon:     { fontSize: 24 },
-  modeTitle:    { color: Colors.white, fontSize: 12, fontWeight: '700', textAlign: 'center' },
+  modeTitle:    { color: Colors.white, fontSize: 12, fontFamily: Fonts.bodyRegular, fontWeight: '700', textAlign: 'center' },
   modeSub:      { color: Colors.gray, fontSize: 10, textAlign: 'center' },
   menuList:     { paddingHorizontal: 24, gap: 8, marginBottom: 20 },
   menuBtn:      { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, backgroundColor: 'rgba(253,250,244,0.05)', borderRadius: 14, borderWidth: 1, borderColor: 'rgba(253,250,244,0.08)' },
   menuIcon:     { width: 40, height: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   menuIconEmoji:{ fontSize: 18 },
   menuTextBlock:{ flex: 1 },
-  menuTitle:    { color: Colors.white, fontSize: 13, fontWeight: '600' },
-  menuSub:      { color: Colors.gray, fontSize: 11, marginTop: 2 },
+  menuTitle:    { color: Colors.white, fontSize: 13, fontFamily: Fonts.bodyRegular, fontWeight: '600' },
+  menuSub:      { color: Colors.gray, fontSize: 11, fontFamily: Fonts.bodyLight, marginTop: 2 },
   menuChevron:  { color: Colors.gray, fontSize: 20 },
   bottomBanner: { marginHorizontal: 24, padding: 12, backgroundColor: 'rgba(1,219,238,0.07)', borderRadius: 12, borderWidth: 1, borderColor: 'rgba(1,219,238,0.2)' },
   bottomBannerText:{ fontSize: 11, color: Colors.gray, textAlign: 'center' },
