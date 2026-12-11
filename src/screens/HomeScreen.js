@@ -252,6 +252,21 @@ export default function HomeScreen({ navigation }) {
 
           <TouchableOpacity
             style={styles.menuBtn}
+            onPress={() => navigation.navigate('Notifications')}
+            activeOpacity={0.75}
+          >
+            <View style={[styles.menuIcon, { backgroundColor: 'rgba(1,219,238,0.1)' }]}>
+              <Text style={styles.menuIconEmoji}>🔔</Text>
+            </View>
+            <View style={styles.menuTextBlock}>
+              <Text style={styles.menuTitle}>Rappels de pratique</Text>
+              <Text style={styles.menuSub}>Notification quotidienne · Choisir l'heure</Text>
+            </View>
+            <Text style={styles.menuChevron}>›</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.menuBtn}
             onPress={() => navigation.navigate('BilanEmotionnel')}
             activeOpacity={0.75}
           >

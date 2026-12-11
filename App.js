@@ -13,6 +13,7 @@ import {
 } from '@expo-google-fonts/lato';
 
 import { AuthProvider }        from './src/context/AuthContext';
+import { restoreWebNotifications } from './src/services/notifications';
 import HomeScreen              from './src/screens/HomeScreen';
 import BriefingScreen          from './src/screens/BriefingScreen';
 import ListenScreen            from './src/screens/ListenScreen';
@@ -32,6 +33,7 @@ import CertificationScreen     from './src/screens/CertificationScreen';
 import EmotionScreen           from './src/screens/EmotionScreen';
 import CloseEyesScreen         from './src/screens/CloseEyesScreen';
 import AccountScreen           from './src/screens/AccountScreen';
+import NotificationsScreen     from './src/screens/NotificationsScreen';
 
 // Notifications uniquement sur mobile
 let Notifications = null;
@@ -58,6 +60,10 @@ export default function App() {
     Lato_300Light,
     Lato_400Regular,
   });
+
+  useEffect(() => {
+    restoreWebNotifications();
+  }, []);
 
   useEffect(() => {
     if (Platform.OS === 'android' && Notifications) {
@@ -112,6 +118,7 @@ export default function App() {
         <Stack.Screen name="Emotion"           component={EmotionScreen} />
         <Stack.Screen name="CloseEyes"         component={CloseEyesScreen} />
         <Stack.Screen name="Account"           component={AccountScreen} />
+        <Stack.Screen name="Notifications"     component={NotificationsScreen} />
       </Stack.Navigator>
     </NavigationContainer>
     </AuthProvider>
